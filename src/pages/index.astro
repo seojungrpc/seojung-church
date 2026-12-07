@@ -7,7 +7,7 @@ import SermonCard from '../components/SermonCard.astro';
 import settings from '../data/settings.json';
 
 const sermons = (await getCollection('sermons', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 4);
 
 const cards = [
   { href: '/about', title: '소개', body: '아직 조직된 교회는 아니지만, 성경적인 교회를 세우기를 소망하며 온 가족이 함께 모입니다.' },
@@ -64,7 +64,7 @@ const cards = [
     <div class="container">
       <div class="head-row"><h2>최근 설교</h2><a href="/sermons">전체 보기 →</a></div>
       {sermons.length ? (
-        <div class="grid-3">
+        <div class="sermon-grid">
           {sermons.map((s) => (
             <SermonCard title={s.data.title} date={s.data.date} scripture={s.data.scripture}
               preacher={s.data.preacher} youtube={s.data.youtube} summary={s.data.summary} href={`/sermons/${s.slug}`} />

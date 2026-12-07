@@ -7,6 +7,10 @@ import SermonCard from '../../components/SermonCard.astro';
 import { pageImages } from '../../utils/images';
 const { hero, gallery } = pageImages('sermons');
 
+// 시리즈마다 처음에 보여줄 설교 수, '더보기' 한 번에 추가로 보여줄 수
+const INITIAL = 4;
+const STEP = 8;
+
 const all = (await getCollection('sermons', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
@@ -27,6 +31,7 @@ const groups = [...map.entries()]
     return b.latest - a.latest;
   });
 const grouped = groups.some((g) => g.key !== NONE);
+const labelOf = (key: string) => (key !== NONE ? key : grouped ? '그 외 설교' : '전체 설교');
 ---
 <BaseLayout title="설교">
   <PageHero image={hero} alt="설교" />
@@ -37,40 +42,89 @@ const grouped = groups.some((g) => g.key !== NONE);
 
       {all.length === 0 && <p class="lede">등록된 설교가 아직 없습니다.</p>}
 
-      {grouped ? (
-        groups.map((g) => (
-          <div class="series">
-            <div class="series__head">
-              <h2>{g.key === NONE ? '그 외 설교' : g.key}</h2>
-              <span class="series__count">{g.items.length}편</span>
-            </div>
-            <div class="grid-3">
-              {g.items.map((s) => (
+      {groups.map((g) => (
+        <details class="series" open data-series data-step={STEP}>
+          <summary class="series__head">
+            <h2>{labelOf(g.key)}</h2>
+            <span class="series__count">{g.items.length}편</span>
+            <span class="series__toggle" aria-hidden="true">
+              <span class="t-open">접기</span><span class="t-closed">펼치기</span>
+              <i class="series__chev"></i>
+            </span>
+          </summary>
+          <div class="sermon-grid">
+            {g.items.map((s, idx) => (
+              <div class="sermon-cell" data-extra={idx >= INITIAL ? '' : undefined} hidden={idx >= INITIAL}>
                 <SermonCard title={s.data.title} date={s.data.date} series={s.data.series}
                   scripture={s.data.scripture} preacher={s.data.preacher}
                   youtube={s.data.youtube} summary={s.data.summary} href={`/sermons/${s.slug}`} />
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        ))
-      ) : (
-        <div class="grid-3">
-          {all.map((s) => (
-            <SermonCard title={s.data.title} date={s.data.date} series={s.data.series}
-              scripture={s.data.scripture} preacher={s.data.preacher}
-              youtube={s.data.youtube} summary={s.data.summary} href={`/sermons/${s.slug}`} />
-          ))}
-        </div>
-      )}
+          {g.items.length > INITIAL && (
+            <div class="series__more">
+              <button type="button" class="btn btn--ghost" data-more>
+                더보기 <span class="series__left">(<span data-left>{g.items.length - INITIAL}</span>편 더)</span>
+              </button>
+            </div>
+          )}
+        </details>
+      ))}
     </div>
   </section>
   <Gallery images={gallery} />
 </BaseLayout>
 
 <style>
-  .series { margin-bottom: 2.8rem; }
+  .series { margin-bottom: 2.6rem; }
   .series:last-child { margin-bottom: 0; }
-  .series__head { display: flex; align-items: baseline; gap: .8rem; margin: 0 0 1.1rem; padding-bottom: .5rem; border-bottom: 2px solid var(--gold); }
+  .series:not([open]) { margin-bottom: 1rem; }
+
+  /* 시리즈 제목줄 — 클릭하면 접고 펼침 */
+  .series__head {
+    display: flex; align-items: baseline; gap: .8rem;
+    margin: 0 0 1.1rem; padding-bottom: .5rem;
+    border-bottom: 2px solid var(--gold);
+    cursor: pointer; list-style: none; user-select: none;
+  }
+  .series__head::-webkit-details-marker { display: none; }
   .series__head h2 { margin: 0; }
   .series__count { color: var(--muted); font-size: .9rem; }
+  .series__toggle { margin-left: auto; display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .88rem; align-self: center; }
+  .series__head:hover .series__toggle { color: var(--ink); }
+  .series__chev { width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(-135deg) translate(-2px, -2px); transition: transform .2s; display: inline-block; }
+  .series:not([open]) .series__chev { transform: rotate(45deg) translate(-2px, -2px); }
+  .t-closed { display: none; }
+  .series:not([open]) .t-open { display: none; }
+  .series:not([open]) .t-closed { display: inline; }
+  .series:not([open]) .series__head { margin-bottom: 0; }
+
+  /* 카드 크기는 편수와 상관없이 항상 같게 */
+  .sermon-cell { display: flex; }
+  .sermon-cell[hidden] { display: none; }
+  .sermon-cell :global(.sermon-card) { flex: 1; }
+
+  .series__more { text-align: center; margin-top: 1.4rem; }
+  .series__more[hidden] { display: none; }
+  .series__left { color: var(--muted); font-weight: 400; }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-series]').forEach((sec) => {
+    const btn = sec.querySelector<HTMLButtonElement>('[data-more]');
+    if (!btn) return;
+    const step = Number(sec.dataset.step) || 8;
+    const leftEl = btn.querySelector('[data-left]');
+    const hiddenCells = () => Array.from(sec.querySelectorAll<HTMLElement>('[data-extra][hidden]'));
+    const update = () => {
+      const left = hiddenCells().length;
+      if (leftEl) leftEl.textContent = String(left);
+      (btn.parentElement as HTMLElement).hidden = left === 0;
+    };
+    btn.addEventListener('click', () => {
+      hiddenCells().slice(0, step).forEach((el) => { el.hidden = false; });
+      update();
+    });
+  });
+</script>

@@ -61,6 +61,7 @@ collections:
         label: 사진 관리
         file: src/data/images.json
         fields:
+          - { name: slideSeconds, label: "슬라이드 넘김 간격(초)", widget: number, value_type: int, min: 3, max: 30, default: 7, required: false, hint: "대문 사진이 2장 이상일 때 다음 사진으로 넘어가는 시간(초). 기본 7초, 3~30초" }
           - name: homeSlides
             label: 메인 슬라이드 (홈 상단)
             widget: list
@@ -73,11 +74,13 @@ collections:
           - name: pages
             label: 페이지별 사진
             widget: object
+            required: false
             fields:
               - name: about
                 label: 소개
                 widget: object
                 collapsed: true
+                required: false
                 fields:
                   - { name: hero, label: 상단 배너 사진, widget: image, required: false }
                   - { name: gallery, label: 갤러리, widget: list, required: false, field: { name: image, label: 사진, widget: image } }
@@ -85,6 +88,7 @@ collections:
                 label: 신앙고백
                 widget: object
                 collapsed: true
+                required: false
                 fields:
                   - { name: hero, label: 상단 배너 사진, widget: image, required: false }
                   - { name: gallery, label: 갤러리, widget: list, required: false, field: { name: image, label: 사진, widget: image } }
@@ -92,6 +96,7 @@ collections:
                 label: 예배
                 widget: object
                 collapsed: true
+                required: false
                 fields:
                   - { name: hero, label: 상단 배너 사진, widget: image, required: false }
                   - { name: gallery, label: 갤러리, widget: list, required: false, field: { name: image, label: 사진, widget: image } }
@@ -99,6 +104,7 @@ collections:
                 label: 설교
                 widget: object
                 collapsed: true
+                required: false
                 fields:
                   - { name: hero, label: 상단 배너 사진, widget: image, required: false }
                   - { name: gallery, label: 갤러리, widget: list, required: false, field: { name: image, label: 사진, widget: image } }
@@ -106,6 +112,7 @@ collections:
                 label: 소식
                 widget: object
                 collapsed: true
+                required: false
                 fields:
                   - { name: hero, label: 상단 배너 사진, widget: image, required: false }
                   - { name: gallery, label: 갤러리, widget: list, required: false, field: { name: image, label: 사진, widget: image } }
@@ -113,6 +120,7 @@ collections:
                 label: 자료
                 widget: object
                 collapsed: true
+                required: false
                 fields:
                   - { name: hero, label: 상단 배너 사진, widget: image, required: false }
                   - { name: gallery, label: 갤러리, widget: list, required: false, field: { name: image, label: 사진, widget: image } }
@@ -120,6 +128,7 @@ collections:
                 label: 오시는 길
                 widget: object
                 collapsed: true
+                required: false
                 fields:
                   - { name: hero, label: 상단 배너 사진, widget: image, required: false }
                   - { name: gallery, label: 갤러리, widget: list, required: false, field: { name: image, label: 사진, widget: image } }

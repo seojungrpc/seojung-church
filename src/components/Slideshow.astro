@@ -1,14 +1,14 @@
 ---
-import { homeSlides } from '../utils/images';
+import { homeSlides, slideSeconds, safeUrl } from '../utils/images';
 const slides = homeSlides;
 const hasSlides = slides.length > 0;
 ---
-<section class="hero-slides" data-slideshow>
-  <div class="hero-slides__track">
+<section class="hero-slides" data-slideshow data-interval={slideSeconds * 1000}>
+  <div class:list={["hero-slides__track", { "hero-slides__track--solid": !hasSlides }]}>
     {hasSlides
       ? slides.map((s, i) => (
           <div class:list={["slide", { "is-active": i === 0 }]} data-slide>
-            <img src={s.image} alt={s.alt || ""} loading={i === 0 ? "eager" : "lazy"} />
+            <img src={safeUrl(s.image)} alt={s.alt || ""} loading={i === 0 ? "eager" : "lazy"} />
             {s.caption && <p class="slide__caption">{s.caption}</p>}
           </div>
         ))
@@ -34,13 +34,14 @@ const hasSlides = slides.length > 0;
 
 <style>
   .hero-slides { position: relative; overflow: hidden; background: var(--ink); }
-  .hero-slides__track, .slide { position: relative; }
-  .slide { display: none; }
-  .slide.is-active { display: block; }
-  .slide img { width: 100%; height: clamp(24rem, 62vh, 40rem); object-fit: cover; }
-  .slide--solid { height: clamp(20rem, 46vh, 30rem); background:
-      radial-gradient(120% 120% at 20% 10%, #23324f 0%, #131d31 70%); }
-  .slide__caption { position: absolute; bottom: .6rem; right: 1rem; margin: 0; color: rgba(255,255,255,.85); font-size: .8rem; }
+  /* 사진들을 겹쳐 두고 투명도로 천천히 전환 */
+  .hero-slides__track { position: relative; height: clamp(24rem, 62vh, 40rem); }
+  .hero-slides__track--solid { height: clamp(20rem, 46vh, 30rem); }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .slide.is-active { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide--solid { background: radial-gradient(120% 120% at 20% 10%, #23324f 0%, #131d31 70%); }
+  .slide__caption { position: absolute; bottom: .6rem; right: 1rem; margin: 0; color: rgba(255,255,255,.85); font-size: .8rem; z-index: 2; }
   .hero-slides__overlay { position: absolute; inset: 0; background:
       linear-gradient(90deg, rgba(19,29,49,.82) 0%, rgba(19,29,49,.55) 45%, rgba(19,29,49,.25) 100%); }
   .hero-slides__content { position: absolute; inset: 0; display: flex; align-items: center; }
@@ -56,25 +57,36 @@ const hasSlides = slides.length > 0;
 </style>
 
 <script>
-  document.querySelectorAll('[data-slideshow]').forEach((root) => {
+  document.querySelectorAll<HTMLElement>('[data-slideshow]').forEach((root) => {
     const slides = Array.from(root.querySelectorAll('[data-slide]'));
     if (slides.length < 2) return;
-    const dots = Array.from(root.querySelectorAll('[data-dot]'));
-    let i = 0, timer;
-    const show = (n) => {
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-dot]'));
+    const interval = Math.max(3000, Number(root.dataset.interval) || 7000);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0;
+    let timer: number | undefined;
+    let hovering = false;
+
+    const show = (n: number) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
       dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
     };
-    const next = () => show(i + 1), prev = () => show(i - 1);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = () => { if (!reduce) timer = setInterval(next, 5500); };
-    const stop = () => clearInterval(timer);
-    root.querySelector('[data-next]')?.addEventListener('click', () => { next(); stop(); start(); });
-    root.querySelector('[data-prev]')?.addEventListener('click', () => { prev(); stop(); start(); });
-    dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.dot)); stop(); start(); }));
-    root.addEventListener('mouseenter', stop);
-    root.addEventListener('mouseleave', start);
+    // 타이머는 항상 하나만 — 기존 것을 지운 뒤 새로 시작 (겹쳐서 빨라지는 문제 방지)
+    const stop = () => { if (timer !== undefined) { clearInterval(timer); timer = undefined; } };
+    const start = () => {
+      stop();
+      if (reduce || hovering || document.hidden) return;
+      timer = window.setInterval(() => show(i + 1), interval);
+    };
+    const go = (n: number) => { show(n); start(); };
+
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(i + 1));
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(i - 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.dot))));
+    root.addEventListener('mouseenter', () => { hovering = true; stop(); });
+    root.addEventListener('mouseleave', () => { hovering = false; start(); });
+    document.addEventListener('visibilitychange', start);
     start();
   });
 </script>

@@ -5,10 +5,10 @@ import Gallery from '../components/Gallery.astro';
 import RpHistory from '../components/RpHistory.astro';
 import { pageImages } from '../utils/images';
 import { resourceGroups, books } from '../data/resources';
-const { hero, gallery } = pageImages('resources');
+const { hero, gallery, look } = pageImages('resources');
 ---
 <BaseLayout title="개혁장로교회 · 자료">
-  <PageHero image={hero} alt="개혁장로교회" />
+  <PageHero image={hero} look={look} alt="개혁장로교회" />
 
   <section class="section">
     <div class="container prose">

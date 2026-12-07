@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import RpHistory from '../components/RpHistory.astro';
 import { pageImages } from '../utils/images';
-const { hero } = pageImages('resources');
+const { hero, look } = pageImages('resources');
 ---
 <BaseLayout title="개혁장로교회의 역사와 신앙">
-  <PageHero image={hero} alt="개혁장로교회" />
+  <PageHero image={hero} look={look} alt="개혁장로교회" />
   <section class="section">
     <div class="container prose">
       <p class="eyebrow">개혁장로교회</p>

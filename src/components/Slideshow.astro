@@ -1,5 +1,5 @@
 ---
-import { homeSlides, slideSeconds, safeUrl } from '../utils/images';
+import { homeSlides, slideSeconds, safeUrl, focusOf } from '../utils/images';
 const slides = homeSlides;
 const hasSlides = slides.length > 0;
 ---
@@ -8,7 +8,8 @@ const hasSlides = slides.length > 0;
     {hasSlides
       ? slides.map((s, i) => (
           <div class:list={["slide", { "is-active": i === 0 }]} data-slide>
-            <img src={safeUrl(s.image)} alt={s.alt || ""} loading={i === 0 ? "eager" : "lazy"} />
+            <img src={safeUrl(s.image)} alt={s.alt || ""} loading={i === 0 ? "eager" : "lazy"}
+              style={`--pos-pc: ${focusOf(s.pc)}; --pos-m: ${focusOf(s.mobile)}`} />
             {s.caption && <p class="slide__caption">{s.caption}</p>}
           </div>
         ))
@@ -39,7 +40,9 @@ const hasSlides = slides.length > 0;
   .hero-slides__track--solid { height: clamp(20rem, 46vh, 30rem); }
   .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
   .slide.is-active { opacity: 1; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 보여줄 부분: 관리자 화면 '사진 관리'에서 컴퓨터/휴대폰 따로 지정 */
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: var(--pos-pc, 50% 50%); }
+  @media (max-width: 820px) { .slide img { object-position: var(--pos-m, 50% 50%); } }
   .slide--solid { background: radial-gradient(120% 120% at 20% 10%, #23324f 0%, #131d31 70%); }
   .slide__caption { position: absolute; bottom: .6rem; right: 1rem; margin: 0; color: rgba(255,255,255,.85); font-size: .8rem; z-index: 2; }
   .hero-slides__overlay { position: absolute; inset: 0; background:

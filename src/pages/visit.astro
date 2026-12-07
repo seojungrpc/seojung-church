@@ -4,10 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import Gallery from '../components/Gallery.astro';
 import { pageImages } from '../utils/images';
 import settings from '../data/settings.json';
-const { hero, gallery } = pageImages('visit');
+const { hero, gallery, look } = pageImages('visit');
 ---
 <BaseLayout title="오시는 길">
-  <PageHero image={hero} alt="오시는 길" />
+  <PageHero image={hero} look={look} alt="오시는 길" />
   <section class="section">
     <div class="container">
       <p class="eyebrow">오시는 길 · 연락</p>

@@ -4,12 +4,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Gallery from '../../components/Gallery.astro';
 import { pageImages } from '../../utils/images';
-const { hero, gallery } = pageImages('news');
+const { hero, gallery, look } = pageImages('news');
 const posts = (await getCollection('news', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <BaseLayout title="소식">
-  <PageHero image={hero} alt="소식" />
+  <PageHero image={hero} look={look} alt="소식" />
   <section class="section">
     <div class="container">
       <p class="eyebrow">소식 · 글</p>

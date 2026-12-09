@@ -24,6 +24,12 @@ export const homeSlides: Slide[] = ((data as any).homeSlides ?? []).filter(
   (s: Slide) => s && (s.image || videoOf(s.videoUrl, s.videoFile)),
 );
 
+/** 메인 슬라이드 전체 비율 (컴퓨터/휴대폰). '기본'이면 '' → 화면 높이에 맞춤 */
+export const slideRatio = {
+  pc: ratioOf({ ratio: (data as any).slidePcRatio }),
+  mobile: ratioOf({ ratio: (data as any).slideMobileRatio }),
+};
+
 /** 슬라이드에 연결된 영상 (없으면 null) */
 export const slideVideo = (s: Slide): VideoSource | null => videoOf(s.videoUrl, s.videoFile, s.caption || s.alt);
 

@@ -17,7 +17,7 @@
     ['about', '소개'], ['beliefs', '신앙고백'], ['worship', '예배'], ['sermons', '설교'],
     ['news', '소식'], ['resources', '자료 · 개혁장로교회 역사'], ['visit', '오시는 길'],
   ];
-  var RATIO_NAMES = { auto: '기본', '4/1': '4:1', '3/1': '3:1', '21/9': '21:9', '2/1': '2:1', '16/9': '16:9', '3/2': '3:2', '4/3': '4:3', '1/1': '1:1' };
+  var RATIO_NAMES = { auto: '기본', '4/1': '4:1', '3/1': '3:1', '21/9': '21:9', '2/1': '2:1', '16/9': '16:9', '3/2': '3:2', '4/3': '4:3', '1/1': '1:1', '4/5': '4:5', '3/4': '3:4', '2/3': '2:3' };
 
   function clamp(min, v, max) { return Math.min(max, Math.max(min, v)); }
   function pct(v, d) {
@@ -69,8 +69,8 @@
 
   // 사이트 CSS와 같은 높이 계산
   function heroHeight(kind, s, f) {
-    if (kind === 'home') return clamp(24 * 16, 0.62 * s.VH, 40 * 16);
     var r = ratioNum(f.ratio);
+    if (kind === 'home') return r ? clamp((s.dev === 'm' ? 26 : 24) * 16, s.W / r, 0.85 * s.VH) : clamp(24 * 16, 0.62 * s.VH, 40 * 16);
     if (r) return Math.min(s.W / r, 0.8 * s.VH);
     return clamp(12 * 16, 0.30 * s.VH, 20 * 16);
   }
@@ -113,7 +113,7 @@
     };
     return h('section', { key: key, className: 'pp-sec' },
       h('h2', null, title),
-      h('p', { className: 'pp-vals' }, line('컴퓨터', pc, kind === 'page'), line('휴대폰', m, kind === 'page')),
+      h('p', { className: 'pp-vals' }, line('컴퓨터', pc, true), line('휴대폰', m, true)),
       screen(kind, SCREENS[0], pc, src),
       h('div', { className: 'pp-row' }, screen(kind, SCREENS[1], pc, src), screen(kind, SCREENS[2], m, src))
     );
@@ -127,8 +127,8 @@
     (d.homeSlides || []).forEach(function (sl, i) {
       var media = sl && mediaOf(props, sl.image, sl.videoUrl, sl.videoFile);
       if (!media) return;
-      var pc = { x: pct(sl.pcX, 50), y: pct(sl.pcY, 50) };
-      var m = { x: pct(sl.mobileX, 50), y: pct(sl.mobileY, 50) };
+      var pc = { x: pct(sl.pcX, 50), y: pct(sl.pcY, 50), ratio: d.slidePcRatio || 'auto' };
+      var m = { x: pct(sl.mobileX, 50), y: pct(sl.mobileY, 50), ratio: d.slideMobileRatio || 'auto' };
       out.push(section('s' + i, '대문 슬라이드 ' + (i + 1), 'home', media, pc, m));
     });
 

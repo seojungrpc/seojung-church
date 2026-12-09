@@ -41,13 +41,13 @@
       "videos": []
     },
     "beliefs": {
-      "hero": "",
-      "heroPcRatio": "auto",
+      "hero": "/images/Westminster_Confession_of_Faith_title_page.jpg",
+      "heroPcRatio": "3/1",
       "heroPcX": 50,
-      "heroPcY": 30,
+      "heroPcY": 60,
       "heroMobileRatio": "auto",
       "heroMobileX": 50,
-      "heroMobileY": 30,
+      "heroMobileY": 55,
       "heroVideoUrl": "",
       "heroVideoFile": "",
       "gallery": [],

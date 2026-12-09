@@ -54,10 +54,10 @@
       "videos": []
     },
     "worship": {
-      "hero": "",
-      "heroPcRatio": "auto",
-      "heroPcX": 50,
-      "heroPcY": 30,
+      "hero": "/images/예배.jpg",
+      "heroPcRatio": "21/9",
+      "heroPcX": 45,
+      "heroPcY": 0,
       "heroMobileRatio": "auto",
       "heroMobileX": 50,
       "heroMobileY": 30,

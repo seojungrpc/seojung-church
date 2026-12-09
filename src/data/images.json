@@ -1,39 +1,111 @@
 {
+  "slideSeconds": 7,
+  "slidePcRatio": "21/9",
+  "slideMobileRatio": "4/5",
   "homeSlides": [
     {
       "image": "/images/대문 슬라이드.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "pcX": 50,
+      "pcY": 50,
+      "mobileX": 50,
+      "mobileY": 50,
+      "videoUrl": "",
+      "videoFile": ""
     }
   ],
   "pages": {
     "about": {
-      "hero": "/images/대문 슬라이드.jpg",
-      "gallery": []
+      "hero": "/images/DSC03296.jpg",
+      "heroPcRatio": "21/9",
+      "heroPcX": 50,
+      "heroPcY": 30,
+      "heroMobileRatio": "auto",
+      "heroMobileX": 50,
+      "heroMobileY": 30,
+      "heroVideoUrl": "",
+      "heroVideoFile": "",
+      "gallery": [],
+      "videos": []
     },
     "beliefs": {
       "hero": "",
-      "gallery": []
+      "heroPcRatio": "auto",
+      "heroPcX": 50,
+      "heroPcY": 30,
+      "heroMobileRatio": "auto",
+      "heroMobileX": 50,
+      "heroMobileY": 30,
+      "heroVideoUrl": "",
+      "heroVideoFile": "",
+      "gallery": [],
+      "videos": []
     },
     "worship": {
       "hero": "",
-      "gallery": []
+      "heroPcRatio": "auto",
+      "heroPcX": 50,
+      "heroPcY": 30,
+      "heroMobileRatio": "auto",
+      "heroMobileX": 50,
+      "heroMobileY": 30,
+      "heroVideoUrl": "",
+      "heroVideoFile": "",
+      "gallery": [],
+      "videos": []
     },
     "sermons": {
       "hero": "",
-      "gallery": []
+      "heroPcRatio": "auto",
+      "heroPcX": 50,
+      "heroPcY": 30,
+      "heroMobileRatio": "auto",
+      "heroMobileX": 50,
+      "heroMobileY": 30,
+      "heroVideoUrl": "",
+      "heroVideoFile": "",
+      "gallery": [],
+      "videos": []
     },
     "news": {
       "hero": "",
-      "gallery": []
+      "heroPcRatio": "auto",
+      "heroPcX": 50,
+      "heroPcY": 30,
+      "heroMobileRatio": "auto",
+      "heroMobileX": 50,
+      "heroMobileY": 30,
+      "heroVideoUrl": "",
+      "heroVideoFile": "",
+      "gallery": [],
+      "videos": []
     },
     "resources": {
       "hero": "",
-      "gallery": []
+      "heroPcRatio": "auto",
+      "heroPcX": 50,
+      "heroPcY": 30,
+      "heroMobileRatio": "auto",
+      "heroMobileX": 50,
+      "heroMobileY": 30,
+      "heroVideoUrl": "",
+      "heroVideoFile": "",
+      "gallery": [],
+      "videos": []
     },
     "visit": {
       "hero": "",
-      "gallery": []
+      "heroPcRatio": "auto",
+      "heroPcX": 50,
+      "heroPcY": 30,
+      "heroMobileRatio": "auto",
+      "heroMobileX": 50,
+      "heroMobileY": 30,
+      "heroVideoUrl": "",
+      "heroVideoFile": "",
+      "gallery": [],
+      "videos": []
     }
   }
 }

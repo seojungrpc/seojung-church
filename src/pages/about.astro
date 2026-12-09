@@ -2,12 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Gallery from '../components/Gallery.astro';
+import VideoList from '../components/VideoList.astro';
 import { pageImages } from '../utils/images';
 import settings from '../data/settings.json';
-const { hero, gallery, look } = pageImages('about');
+const { hero, gallery, look, heroVideo, videos } = pageImages('about');
 ---
 <BaseLayout title="소개">
-  <PageHero image={hero} look={look} alt="서정교회" />
+  <PageHero image={hero} look={look} video={heroVideo} alt="서정교회" />
   <section class="section">
     <div class="container prose">
       <p class="eyebrow">소개</p>
@@ -56,6 +57,7 @@ const { hero, gallery, look } = pageImages('about');
     </div>
   </section>
   <Gallery images={gallery} title="함께한 순간들" />
+  <VideoList videos={videos} />
 </BaseLayout>
 
 <style>

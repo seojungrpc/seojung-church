@@ -1,0 +1,41 @@
+---
+// 페이지 본문 아래 '영상' 칸 — 관리자 화면 › 사진·영상 관리 › 페이지별 › 본문 아래 영상
+import type { PageVideo } from '../utils/images';
+import { ytThumb, playAttrs } from '../utils/video';
+interface Props { videos?: PageVideo[]; title?: string; }
+const { videos = [], title = '영상' } = Astro.props;
+---
+{videos.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">{title}</p>
+      <div class="sermon-grid">
+        {videos.map(({ video, title: t, poster }) => (
+          <a class="vcard" {...playAttrs({ ...video, title: t })}>
+            <span class="vcard__thumb">
+              {poster
+                ? <img src={poster} alt="" loading="lazy" />
+                : video.kind === 'youtube'
+                  ? <img src={ytThumb(video.id)} data-yt-thumb={video.id} alt="" loading="lazy" />
+                  : <video src={`${video.src}#t=0.1`} preload="metadata" muted playsinline aria-hidden="true"></video>}
+              <span class="vcard__play" aria-hidden="true"><span class="play-btn__icon"></span></span>
+            </span>
+            {t && <span class="vcard__title">{t}</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .vcard { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); color: inherit; text-decoration: none; }
+  .vcard:hover { text-decoration: none; }
+  .vcard__thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+  .vcard__thumb img, .vcard__thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .vcard:hover .vcard__thumb img, .vcard:hover .vcard__thumb video { transform: scale(1.04); }
+  .vcard__play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(19,29,49,.18); transition: background .2s; }
+  .vcard:hover .vcard__play { background: rgba(19,29,49,.32); }
+  .vcard__play :global(.play-btn__icon) { width: 3.2rem; height: 3.2rem; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .vcard__play :global(.play-btn__icon)::before { border-width: .6rem 0 .6rem 1rem; margin-left: .3rem; }
+  .vcard__title { padding: .8rem 1rem .9rem; font-weight: 500; line-height: 1.5; }
+</style>

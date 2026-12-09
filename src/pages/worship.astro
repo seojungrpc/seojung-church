@@ -2,9 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Gallery from '../components/Gallery.astro';
+import VideoList from '../components/VideoList.astro';
 import { pageImages } from '../utils/images';
 import settings from '../data/settings.json';
-const { hero, gallery, look } = pageImages('worship');
+const { hero, gallery, look, heroVideo, videos } = pageImages('worship');
 const order = [
   { t: '예배로의 부름', v: '“오라 우리가 여호와께 노래하며…” 시편 95:1', b: '예배는 사람이 하나님을 찾아가는 시간이 아니라, 하나님께서 자신의 백성을 불러 모으시는 시간입니다. 우리는 성경 말씀으로 예배를 시작합니다.' },
   { t: '성경봉독', v: '“읽는 것과 권하는 것과 가르치는 것에 전념하라” 디모데전서 4:13', b: '하나님의 말씀은 그 자체로 하나님의 말씀이므로 회중 앞에서 공적으로 읽혀져야 합니다.' },
@@ -16,7 +17,7 @@ const order = [
 ];
 ---
 <BaseLayout title="예배">
-  <PageHero image={hero} look={look} alt="예배" />
+  <PageHero image={hero} look={look} video={heroVideo} alt="예배" />
   <section class="section">
     <div class="container prose">
       <p class="eyebrow">예배 소개</p>
@@ -35,6 +36,7 @@ const order = [
     </div>
   </section>
   <Gallery images={gallery} />
+  <VideoList videos={videos} />
 </BaseLayout>
 <style>
   .order { list-style: none; padding: 0; margin: 1rem 0 0; }

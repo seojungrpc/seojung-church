@@ -3,9 +3,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Gallery from '../../components/Gallery.astro';
+import VideoList from '../../components/VideoList.astro';
 import SermonCard from '../../components/SermonCard.astro';
 import { pageImages } from '../../utils/images';
-const { hero, gallery, look } = pageImages('sermons');
+const { hero, gallery, look, heroVideo, videos } = pageImages('sermons');
 
 // 시리즈마다 처음에 보여줄 설교 수, '더보기' 한 번에 추가로 보여줄 수
 const INITIAL = 4;
@@ -34,7 +35,7 @@ const grouped = groups.some((g) => g.key !== NONE);
 const labelOf = (key: string) => (key !== NONE ? key : grouped ? '그 외 설교' : '전체 설교');
 ---
 <BaseLayout title="설교">
-  <PageHero image={hero} look={look} alt="설교" />
+  <PageHero image={hero} look={look} video={heroVideo} alt="설교" />
   <section class="section">
     <div class="container">
       <p class="eyebrow">설교</p>
@@ -73,6 +74,7 @@ const labelOf = (key: string) => (key !== NONE ? key : grouped ? '그 외 설교
     </div>
   </section>
   <Gallery images={gallery} />
+  <VideoList videos={videos} />
 </BaseLayout>
 
 <style>

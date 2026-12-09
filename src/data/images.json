@@ -8,6 +8,17 @@
       "alt": "",
       "caption": "",
       "pcX": 50,
+      "pcY": 45,
+      "mobileX": 50,
+      "mobileY": 50,
+      "videoUrl": "",
+      "videoFile": ""
+    },
+    {
+      "image": "/images/KakaoTalk_Photo_2026-11-14-16-29-07.jpg",
+      "alt": "",
+      "caption": "",
+      "pcX": 50,
       "pcY": 50,
       "mobileX": 50,
       "mobileY": 50,
